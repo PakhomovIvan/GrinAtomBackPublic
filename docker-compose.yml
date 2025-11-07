@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build: . # Сборка из Dockerfile
+    restart: always
+    ports:
+      - '5000:5000' # Маппинг: внешний 5000 → внутренний 5000
+    environment:
+      DB_HOST: v324131.hosted-by-vdsina.com # Хостед БД из .env; или 'host.docker.internal' для локальной
+      DB_PORT: 5432
+      DB_NAME: greenatom
+      DB_USER: postgres
+      DB_PASSWORD: Po$2Gree$2025
+      PORT: 5000
+    volumes:
+      - .:/app # Для hot-reload
+      - /app/node_modules # Защита deps от перезаписи
